@@ -23,8 +23,11 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare website
         run: |
-          mkdir -p _site
+          mkdir -p _site/assets/profile
           unzip -q Jiushi-preview.zip -d _site
+          for clip in budapest-orchestra.mp4 anta-mach-game.mp4 kappa-year-of-the-tiger.mp4; do
+            if [ -f "$clip" ]; then cp "$clip" _site/assets/profile/; fi
+          done
           test -f _site/index.html
           test -f _site/zh/index.html
       - name: Upload website
