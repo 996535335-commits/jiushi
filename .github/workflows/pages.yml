@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p _site/assets/profile
           unzip -q Jiushi-preview.zip -d _site
+          if [ -f Ken-Chu.zip ]; then unzip -qn Ken-Chu.zip 'assets/events/ken-*' -d _site; fi
           for clip in budapest-orchestra.mp4 anta-mach-game.mp4 kappa-year-of-the-tiger.mp4; do
             if [ -f "$clip" ]; then cp "$clip" _site/assets/profile/; fi
           done
